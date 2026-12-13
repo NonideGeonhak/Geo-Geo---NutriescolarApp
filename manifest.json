@@ -1,16 +1,17 @@
 {
-   "name": "NutriEscolar - Control Nutricional e Inventario",
+  "name": "NutriEscolar - Control Nutricional e Inventario CNAE",
   "short_name": "NutriEscolar",
+  "description": "Sistema de control administrativo de inventario y seguimiento antropométrico escolar",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#ffffff",
+  "background_color": "#f8fafc",
   "theme_color": "#10b981",
+  "orientation": "portrait-primary",
   "icons": [
     {
-      "src": "https://x.com/Icant_withLeedo/status/2132252840173441082",
+      "src": "https://x.com/Icant_withLeedo/status/2132252840173441082/photo/1",
       "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any maskable"
+      "type": "image/png"
     }
   ]
 }

@@ -9,9 +9,9 @@
   "orientation": "portrait-primary",
   "icons": [
     {
-      "src": "logo.jpg",
+      "src": "https://x.com/Icant_withLeedo/status/2132252840173441082/photo/1",
       "sizes": "512x512",
-      "type": "image/jpg"
+      "type": "image/webp"
     }
   ]
 }

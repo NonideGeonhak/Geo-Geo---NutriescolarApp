@@ -7,9 +7,9 @@
   <title>NutriEscolar - Gestión Nutricional e Inventario</title>
   <!-- Enlace al Manifiesto PWA e Íconos -->
   <link rel="manifest" href="manifest.json">
-  <link rel="icon" type="image/png" href="./iconn.png">
-  <link rel="apple-touch-icon" href="./logo.jpg">
-  <meta name="theme-color" content="#10b981">
+  <link rel="icon" type="image/png" href="./logo.png">
+  <link rel="apple-touch-icon" href="./icon-512-maskable.png">
+  <meta name="theme-color" content="#385a49">
 
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -120,6 +120,7 @@
       #modal-student,
       #modal-kitchen,
       #modal-inventory,
+      #modal-institution,
       header,
       nav,
       button,
@@ -273,16 +274,16 @@
       class="bg-white rounded-3xl shadow-2xl border border-slate-100 max-w-md w-full p-8 overflow-y-auto max-h-[90vh] animate-modal-pop">
       <div class="text-center mb-6">
         <div
-          class="inline-flex items-center justify-center w-24 h-24 bg-gradient-to-tr from-emerald-500 to-teal-400 text-white rounded-full p-1 mb-4 shadow-lg shadow-emerald-500/30 ring-4 ring-emerald-100 transition-transform duration-500 hover:rotate-6 hover:scale-110 overflow-hidden">
-          <img src="./iconn.png" alt="Logo NutriEscolar" class="w-full h-full object-cover rounded-full bg-white"
+          class="inline-flex items-center justify-center w-24 h-24 rounded-full mb-4 shadow-lg shadow-emerald-900/20 transition-transform duration-500 hover:rotate-6 hover:scale-110 overflow-hidden">
+          <img src="./logo.png" alt="Logo NutriEscolar"
+            class="w-full h-full object-cover rounded-full"
             onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');">
-          <span class="hidden w-full h-full items-center justify-center text-3xl flex"><i
-              class="fa-solid fa-wheat-awn"></i></span>
+          <span class="hidden w-full h-full bg-gradient-to-tr from-emerald-600 to-teal-500 text-white items-center justify-center text-3xl flex"><i class="fa-solid fa-wheat-awn"></i></span>
         </div>
         <h1 class="text-3xl font-black bg-gradient-to-r from-emerald-600 to-teal-600 bg-clip-text text-transparent">
           NutriEscolar</h1>
         <p class="text-xs font-medium text-slate-500 mt-1 uppercase tracking-wider">Control Nutricional y Comedor
-          Escolar</p>
+          Escolar (CNAE)</p>
       </div>
 
       <!-- Panel de Configuración de Credenciales Firebase -->
@@ -359,8 +360,8 @@
   <div class="print-header">
     <h1 style="font-size: 14pt; font-weight: bold; text-transform: uppercase;">Corporación Nacional de Alimentación
       Escolar (CNAE)</h1>
-    <p style="font-size: 10pt; font-weight: bold; margin-top: 2px;">Complejo Educativo “Manuel Felipe Rodríguez Cortés”
-      — Parroquia El Recreo, San Fernando, Estado Apure</p>
+    <p id="print-institution-name" style="font-size: 10.5pt; font-weight: bold; margin-top: 2px;">Complejo Educativo “Manuel Felipe Rodríguez Cortés”</p>
+    <p id="print-institution-meta" style="font-size: 8.5pt; margin-top: 1px;">Parroquia El Recreo, San Fernando, Estado Apure</p>
     <h2 id="print-title" style="font-size: 11.5pt; font-weight: bold; margin-top: 4px; white-space: pre-line;">Reporte
       Institucional</h2>
     <p style="font-size: 8.5pt; margin-top: 2px;">Fecha de emisión: <span id="print-date"></span> | Usuario: <span
@@ -374,21 +375,26 @@
       class="bg-white/80 backdrop-blur-md border-b border-slate-200/80 sticky top-0 z-40 px-6 py-3.5 flex items-center justify-between shadow-sm">
       <div class="flex items-center gap-3">
         <div
-          class="w-12 h-12 bg-gradient-to-tr from-emerald-500 to-teal-500 text-white rounded-full p-0.5 flex items-center justify-center font-bold text-lg shadow-md shadow-emerald-500/20 ring-2 ring-emerald-100 transition-transform duration-300 hover:scale-110 overflow-hidden shrink-0">
-          <img src="./iconn.png" alt="Logo NutriEscolar" class="w-full h-full object-cover rounded-full bg-white"
+          class="w-12 h-12 rounded-full flex items-center justify-center font-bold text-lg shadow-md shadow-emerald-900/15 transition-transform duration-300 hover:scale-110 overflow-hidden shrink-0">
+          <img src="./logo.png" alt="Logo NutriEscolar"
+            class="w-full h-full object-cover rounded-full"
             onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');">
-          <span class="hidden w-full h-full items-center justify-center flex"><i
-              class="fa-solid fa-wheat-awn"></i></span>
+          <span class="hidden w-full h-full bg-gradient-to-tr from-emerald-600 to-teal-500 text-white items-center justify-center flex"><i class="fa-solid fa-wheat-awn"></i></span>
         </div>
-        <div>
-          <h2 class="font-black text-slate-900 tracking-tight leading-tight">NutriEscolar <span
+        <div class="min-w-0">
+          <h2 class="font-black text-slate-900 tracking-tight leading-tight flex items-center gap-1.5 flex-wrap">NutriEscolar <span
               class="text-emerald-600 text-xs px-2 py-0.5 bg-emerald-50 rounded-full border border-emerald-200 font-bold">Geo</span>
           </h2>
+          <p class="text-[11px] font-semibold text-emerald-700 truncate max-w-[180px] sm:max-w-xs" id="header-institution-name">Complejo Educativo “Manuel Felipe Rodríguez Cortés”</p>
           <p class="text-xs font-medium text-slate-400 flex items-center gap-2 mt-0.5" id="user-display-email">Sesión
             activa</p>
         </div>
       </div>
-      <div class="flex items-center gap-3">
+      <div class="flex items-center gap-2">
+        <button type="button" onclick="openInstitutionModal()" title="Configurar nombre de la institución para reportes"
+          class="text-xs bg-emerald-50 text-emerald-700 font-bold px-3 py-2 rounded-xl hover:bg-emerald-100 hover:scale-105 active:scale-95 transition duration-200 flex items-center gap-1.5 border border-emerald-200/70 shadow-sm">
+          <i class="fa-solid fa-school"></i> <span class="hidden sm:inline">Institución</span>
+        </button>
         <button type="button" onclick="logout()"
           class="text-xs bg-rose-50 text-rose-600 font-bold px-3.5 py-2 rounded-xl hover:bg-rose-100 hover:scale-105 active:scale-95 transition duration-200 flex items-center gap-1.5 border border-rose-200/60 shadow-sm">
           <i class="fa-solid fa-right-from-bracket"></i> Salir
@@ -642,9 +648,20 @@
         </div>
 
         <div class="bg-white rounded-3xl border border-slate-200/80 shadow-xl shadow-slate-100 overflow-hidden">
-          <div class="p-4 bg-slate-50/50 border-b border-slate-100 flex items-center justify-between no-print">
+          <div class="p-4 bg-slate-50/50 border-b border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3 no-print">
             <span class="text-xs font-extrabold uppercase tracking-wider text-slate-500"
               id="current-year-label">Mostrando estudiantes de: 1er Año</span>
+            <div class="relative w-full sm:w-72">
+              <i class="fa-solid fa-magnifying-glass text-slate-400 text-xs absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+              <input type="text" id="student-search" oninput="renderStudents(currentStudents)"
+                placeholder="Buscar por nombre o cédula..."
+                class="w-full pl-9 pr-8 py-2 text-xs font-medium bg-white border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:outline-none transition shadow-sm">
+              <button type="button" id="student-search-clear" onclick="clearStudentSearch()"
+                title="Limpiar búsqueda"
+                class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 text-xs">
+                <i class="fa-solid fa-circle-xmark"></i>
+              </button>
+            </div>
           </div>
           <div class="overflow-x-auto">
             <table class="w-full text-left text-sm text-slate-600">
@@ -835,8 +852,7 @@
               class="flex items-center gap-2 bg-slate-100 px-3.5 py-2 rounded-2xl border border-slate-200 text-xs shadow-inner">
               <label class="font-bold text-slate-600"><i class="fa-regular fa-calendar text-indigo-600"></i> Semana
                 de:</label>
-              <input type="date" id="dispatch-week-date"
-                onchange="renderDispatchViews(); updateDashboardStatsDynamic(currentStudents, currentKitchen, currentInventory, currentMenuLogs, currentMovements);"
+              <input type="date" id="dispatch-week-date" onchange="renderDispatchViews(); updateDashboardStatsDynamic(currentStudents, currentKitchen, currentInventory, currentMenuLogs, currentMovements);"
                 class="bg-transparent font-bold text-slate-800 focus:outline-none">
             </div>
             <button type="button" onclick="openMovementModal()"
@@ -1108,14 +1124,12 @@
           </div>
           <div>
             <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Peso (kg)</label>
-            <input type="number" step="0.1" min="1" max="250" id="student-peso" oninput="updateLiveIMCPreview()"
-              required
+            <input type="number" step="0.1" min="1" max="250" id="student-peso" oninput="updateLiveIMCPreview()" required
               class="w-full p-3 text-sm bg-slate-50 border border-slate-200 rounded-2xl focus:ring-2 focus:ring-blue-500 focus:bg-white focus:outline-none transition">
           </div>
           <div>
             <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Altura (m)</label>
-            <input type="number" step="0.01" min="0.5" max="2.5" id="student-talla" oninput="updateLiveIMCPreview()"
-              required
+            <input type="number" step="0.01" min="0.5" max="2.5" id="student-talla" oninput="updateLiveIMCPreview()" required
               class="w-full p-3 text-sm bg-slate-50 border border-slate-200 rounded-2xl focus:ring-2 focus:ring-blue-500 focus:bg-white focus:outline-none transition">
           </div>
         </div>
@@ -1254,6 +1268,58 @@
     </div>
   </div>
 
+  <!-- MODAL CONFIGURACIÓN DE INSTITUCIÓN (MEMBRETE PARA IMPRESIONES) -->
+  <div id="modal-institution"
+    class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-md hidden items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-7 shadow-2xl border border-slate-100 animate-modal-pop">
+      <div class="flex items-center gap-3 mb-4">
+        <div class="w-10 h-10 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-lg">
+          <i class="fa-solid fa-school"></i>
+        </div>
+        <div>
+          <h3 class="text-lg font-black text-slate-900 leading-tight">Datos de la Institución</h3>
+          <p class="text-xs text-slate-400">Aparecerá en el encabezado oficial de todas las impresiones</p>
+        </div>
+      </div>
+      <form onsubmit="saveInstitution(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Nombre del Plantel / Institución</label>
+          <input type="text" id="inst-nombre" required oninput="updateInstitutionPreview()"
+            placeholder="Ej: Complejo Educativo Manuel Felipe Rodríguez Cortés"
+            class="w-full p-3 text-sm bg-slate-50 border border-slate-200 rounded-2xl focus:ring-2 focus:ring-emerald-500 focus:bg-white focus:outline-none transition">
+        </div>
+        <div>
+          <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Ubicación (Parroquia, Municipio, Estado)</label>
+          <input type="text" id="inst-ubicacion" oninput="updateInstitutionPreview()"
+            placeholder="Ej: Parroquia El Recreo, San Fernando, Estado Apure"
+            class="w-full p-3 text-sm bg-slate-50 border border-slate-200 rounded-2xl focus:ring-2 focus:ring-emerald-500 focus:bg-white focus:outline-none transition">
+        </div>
+        <div>
+          <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Código DEA / Plantel (Opcional)</label>
+          <input type="text" id="inst-codigo" oninput="updateInstitutionPreview()"
+            placeholder="Ej: OD01234567"
+            class="w-full p-3 text-sm bg-slate-50 border border-slate-200 rounded-2xl focus:ring-2 focus:ring-emerald-500 focus:bg-white focus:outline-none transition">
+        </div>
+
+        <!-- Vista previa en vivo del membrete impreso -->
+        <div class="p-3.5 rounded-2xl bg-slate-50 border border-dashed border-slate-300 text-center space-y-0.5">
+          <p class="text-[10px] font-bold uppercase tracking-wider text-slate-400">Vista previa del membrete al imprimir</p>
+          <p class="text-[11px] font-black uppercase text-slate-800">Corporación Nacional de Alimentación Escolar (CNAE)</p>
+          <p id="inst-preview-nombre" class="text-xs font-bold text-emerald-800"></p>
+          <p id="inst-preview-meta" class="text-[11px] text-slate-500"></p>
+        </div>
+
+        <div class="flex justify-end gap-3 pt-3 border-t border-slate-100">
+          <button type="button" onclick="closeInstitutionModal()"
+            class="px-5 py-2.5 text-xs font-bold bg-slate-100 text-slate-600 rounded-xl hover:bg-slate-200 transition">Cancelar</button>
+          <button type="submit"
+            class="px-5 py-2.5 text-xs font-bold bg-emerald-600 text-white rounded-xl hover:bg-emerald-700 hover:scale-105 active:scale-95 transition duration-200 shadow-md shadow-emerald-600/20">Guardar
+            Membrete</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <!-- LÓGICA JAVASCRIPT -->
   <script>
     let isDemoMode = false;
@@ -1271,17 +1337,24 @@
     let selectedStudentYear = '1er Año';
     let activeDispatchSubTab = 'procesado';
 
+    const DEFAULT_INSTITUTION = {
+      nombre: 'Complejo Educativo “Manuel Felipe Rodríguez Cortés”',
+      ubicacion: 'Parroquia El Recreo, San Fernando, Estado Apure',
+      codigo: ''
+    };
+    let currentInstitution = { ...DEFAULT_INSTITUTION };
+
     let demoData = {
       students: [
-        {id: '1', year: '1er Año', name: 'Carlos Mendoza', cedula: 'V-28102938', genero: 'Masculino', edad: 12, peso: 42.5, talla: 1.50, alergias: 'Lácteos', condicion: 'Ninguna'},
-        {id: '2', year: '1er Año', name: 'Mariana Silva', cedula: 'V-28492019', genero: 'Femenino', edad: 12, peso: 40.0, talla: 1.48, alergias: 'Ninguna', condicion: 'Asma'}
+        { id: '1', year: '1er Año', name: 'Carlos Mendoza', cedula: 'V-28102938', genero: 'Masculino', edad: 12, peso: 42.5, talla: 1.50, alergias: 'Lácteos', condicion: 'Ninguna' },
+        { id: '2', year: '1er Año', name: 'Mariana Silva', cedula: 'V-28492019', genero: 'Femenino', edad: 12, peso: 40.0, talla: 1.48, alergias: 'Ninguna', condicion: 'Asma' }
       ],
       kitchen: [
-        {id: '1', name: 'Carmen Rosa Torres', cedula: 'V-12493820', genero: 'Femenino', turno: 'Mañana', certificado: 'Vigente', asistencia: {}}
+        { id: '1', name: 'Carmen Rosa Torres', cedula: 'V-12493820', genero: 'Femenino', turno: 'Mañana', certificado: 'Vigente', asistencia: {} }
       ],
       inventory: [
-        {id: '1', nombre: 'Arroz Blanco', categoria: 'Víveres', cantidad: 120, unidad: 'kg'},
-        {id: '2', nombre: 'Carne de Res', categoria: 'Proteínas', cantidad: 8, unidad: 'kg'}
+        { id: '1', nombre: 'Arroz Blanco', categoria: 'Víveres', cantidad: 120, unidad: 'kg' },
+        { id: '2', nombre: 'Carne de Res', categoria: 'Proteínas', cantidad: 8, unidad: 'kg' }
       ],
       menuLogs: [],
       inventoryMovements: []
@@ -1397,12 +1470,21 @@
       if (menuDate) menuDate.value = today;
       updateMenuDateBadge();
 
+      const savedInst = localStorage.getItem('nutri_institution_cfg');
+      if (savedInst) {
+        try {
+          currentInstitution = { ...DEFAULT_INSTITUTION, ...JSON.parse(savedInst) };
+        } catch (e) { }
+      }
+      renderInstitutionHeader();
+
       const savedDemo = localStorage.getItem('nutri_demo_data_v3');
       if (savedDemo) {
         try {
           demoData = JSON.parse(savedDemo);
           if (!demoData.inventoryMovements) demoData.inventoryMovements = [];
           if (!demoData.menuLogs) demoData.menuLogs = [];
+          if (demoData.institution) currentInstitution = { ...DEFAULT_INSTITUTION, ...demoData.institution };
         } catch (e) { }
       }
 
@@ -1419,7 +1501,7 @@
 
     function clearFirestoreListeners() {
       firestoreUnsubs.forEach(unsub => {
-        try {if (typeof unsub === 'function') unsub();} catch (e) { }
+        try { if (typeof unsub === 'function') unsub(); } catch (e) { }
       });
       firestoreUnsubs = [];
     }
@@ -1445,7 +1527,7 @@
       // Permite reconfigurar credenciales sin tener que recargar manualmente
       clearFirestoreListeners();
       if (authUnsubscribe) {
-        try {authUnsubscribe();} catch (e) { }
+        try { authUnsubscribe(); } catch (e) { }
         authUnsubscribe = null;
       }
       if (firebase.apps.length) {
@@ -1468,12 +1550,12 @@
         db = firebase.firestore();
 
         // PERSISTENCIA OFFLINE TOLERANTE A FALLOS (IndexedDB)
-        db.enablePersistence({synchronizeTabs: true}).catch((err) => {
+        db.enablePersistence({ synchronizeTabs: true }).catch((err) => {
           console.warn('Modo offline con restricciones en este dispositivo:', err.code);
         });
 
         if (authUnsubscribe) {
-          try {authUnsubscribe();} catch (e) { }
+          try { authUnsubscribe(); } catch (e) { }
         }
         authUnsubscribe = firebase.auth().onAuthStateChanged(user => {
           if (user) {
@@ -1491,7 +1573,7 @@
     function enableDemoMode() {
       clearFirestoreListeners();
       isDemoMode = true;
-      currentUser = {email: 'demo@nutriescolar.local', uid: 'demo_user'};
+      currentUser = { email: 'demo@nutriescolar.local', uid: 'demo_user' };
       enterApp('Modo Demo Local');
       showToast('Modo Demo Local activado', 'info');
     }
@@ -1527,36 +1609,46 @@
 
       // onSnapshot responde al instante desde caché local (offline) y sincroniza al reconectar
       firestoreUnsubs.push(
+        baseRef.onSnapshot((docSnap) => {
+          if (docSnap.exists && docSnap.data().institution) {
+            currentInstitution = { ...DEFAULT_INSTITUTION, ...docSnap.data().institution };
+            localStorage.setItem('nutri_institution_cfg', JSON.stringify(currentInstitution));
+            renderInstitutionHeader();
+          }
+        }, (err) => console.error('Error institution snapshot:', err))
+      );
+
+      firestoreUnsubs.push(
         baseRef.collection('students').onSnapshot((snap) => {
-          currentStudents = snap.docs.map(doc => ({id: doc.id, ...doc.data()}));
+          currentStudents = snap.docs.map(doc => ({ id: doc.id, ...doc.data() }));
           renderAllViews();
         }, (err) => console.error('Error students snapshot:', err))
       );
 
       firestoreUnsubs.push(
         baseRef.collection('kitchen').onSnapshot((snap) => {
-          currentKitchen = snap.docs.map(doc => ({id: doc.id, ...doc.data()}));
+          currentKitchen = snap.docs.map(doc => ({ id: doc.id, ...doc.data() }));
           renderAllViews();
         }, (err) => console.error('Error kitchen snapshot:', err))
       );
 
       firestoreUnsubs.push(
         baseRef.collection('inventory').onSnapshot((snap) => {
-          currentInventory = snap.docs.map(doc => ({id: doc.id, ...doc.data()}));
+          currentInventory = snap.docs.map(doc => ({ id: doc.id, ...doc.data() }));
           renderAllViews();
         }, (err) => console.error('Error inventory snapshot:', err))
       );
 
       firestoreUnsubs.push(
         baseRef.collection('menuLogs').onSnapshot((snap) => {
-          currentMenuLogs = snap.docs.map(doc => ({id: doc.id, ...doc.data()}));
+          currentMenuLogs = snap.docs.map(doc => ({ id: doc.id, ...doc.data() }));
           renderAllViews();
         }, (err) => console.error('Error menuLogs snapshot:', err))
       );
 
       firestoreUnsubs.push(
         baseRef.collection('inventoryMovements').onSnapshot((snap) => {
-          currentMovements = snap.docs.map(doc => ({id: doc.id, ...doc.data()}));
+          currentMovements = snap.docs.map(doc => ({ id: doc.id, ...doc.data() }));
           renderAllViews();
         }, (err) => console.error('Error movements snapshot:', err))
       );
@@ -1565,7 +1657,7 @@
     function logout() {
       clearFirestoreListeners();
       if (!isDemoMode && firebase.apps.length && firebase.auth().currentUser) {
-        firebase.auth().signOut().then(() => {location.reload();});
+        firebase.auth().signOut().then(() => { location.reload(); });
       } else {
         location.reload();
       }
@@ -1587,7 +1679,7 @@
 
     function handleLogin(e) {
       e.preventDefault();
-      if (!db) {showToast('Configura Firebase o usa el Modo Demo.', 'warning'); return;}
+      if (!db) { showToast('Configura Firebase o usa el Modo Demo.', 'warning'); return; }
       const email = document.getElementById('login-email').value;
       const pass = document.getElementById('login-password').value;
 
@@ -1600,7 +1692,7 @@
 
     function handleRegister(e) {
       e.preventDefault();
-      if (!db) {showToast('Configura Firebase o usa el Modo Demo.', 'warning'); return;}
+      if (!db) { showToast('Configura Firebase o usa el Modo Demo.', 'warning'); return; }
       const email = document.getElementById('reg-email').value;
       const pass = document.getElementById('reg-password').value;
       firebase.auth().createUserWithEmailAndPassword(email, pass)
@@ -1674,7 +1766,7 @@
     function switchStudentYear(yearName) {
       selectedStudentYear = yearName;
       const years = ['1er Año', '2do Año', '3er Año', '4to Año', '5to Año'];
-      const idMap = {'1er Año': '1er-ano', '2do Año': '2do-ano', '3er Año': '3er-ano', '4to Año': '4to-ano', '5to Año': '5to-ano'};
+      const idMap = { '1er Año': '1er-ano', '2do Año': '2do-ano', '3er Año': '3er-ano', '4to Año': '4to-ano', '5to Año': '5to-ano' };
 
       years.forEach(y => {
         const idSlug = idMap[y];
@@ -1711,6 +1803,7 @@
     }
 
     function renderAllViews() {
+      renderInstitutionHeader();
       renderStudents(currentStudents);
       renderKitchen(currentKitchen);
       renderInventory(currentInventory);
@@ -1727,18 +1820,21 @@
         currentInventory = demoData.inventory;
         currentMenuLogs = demoData.menuLogs || [];
         currentMovements = demoData.inventoryMovements || [];
+        if (demoData.institution) {
+          currentInstitution = { ...DEFAULT_INSTITUTION, ...demoData.institution };
+        }
       }
       renderAllViews();
     }
 
     function calculateIMC(peso, talla) {
-      if (!talla || talla <= 0 || !peso || peso <= 0) return {imc: '0.0', label: 'N/D', color: 'bg-slate-100 text-slate-700'};
+      if (!talla || talla <= 0 || !peso || peso <= 0) return { imc: '0.0', label: 'N/D', color: 'bg-slate-100 text-slate-700' };
       const imc = peso / (talla * talla);
       let label = 'Normal', color = 'bg-emerald-100 text-emerald-800 border border-emerald-200';
-      if (imc < 18.5) {label = 'Bajo Peso'; color = 'bg-blue-100 text-blue-800 border border-blue-200';}
-      else if (imc >= 25 && imc < 30) {label = 'Sobrepeso'; color = 'bg-amber-100 text-amber-800 border border-amber-200';}
-      else if (imc >= 30) {label = 'Obesidad'; color = 'bg-rose-100 text-rose-800 border border-rose-200';}
-      return {imc: imc.toFixed(1), label, color};
+      if (imc < 18.5) { label = 'Bajo Peso'; color = 'bg-blue-100 text-blue-800 border border-blue-200'; }
+      else if (imc >= 25 && imc < 30) { label = 'Sobrepeso'; color = 'bg-amber-100 text-amber-800 border border-amber-200'; }
+      else if (imc >= 30) { label = 'Obesidad'; color = 'bg-rose-100 text-rose-800 border border-rose-200'; }
+      return { imc: imc.toFixed(1), label, color };
     }
 
     function updateLiveIMCPreview() {
@@ -1759,14 +1855,39 @@
       }
     }
 
+    function clearStudentSearch() {
+      const inp = document.getElementById('student-search');
+      if (inp) {
+        inp.value = '';
+        inp.focus();
+      }
+      renderStudents(currentStudents);
+    }
+
     function renderStudents(list) {
       const tbody = document.getElementById('students-table-body');
       if (!tbody) return;
       tbody.innerHTML = '';
-      const filteredList = list.filter(s => (s.year || '1er Año') === selectedStudentYear);
+
+      const searchInput = document.getElementById('student-search');
+      const clearBtn = document.getElementById('student-search-clear');
+      const query = searchInput ? searchInput.value.trim().toLowerCase() : '';
+      if (clearBtn) clearBtn.classList.toggle('hidden', query === '');
+
+      const filteredList = list.filter(s => {
+        const matchYear = (s.year || '1er Año') === selectedStudentYear;
+        if (!matchYear) return false;
+        if (!query) return true;
+        const nameMatch = (s.name || '').toLowerCase().includes(query);
+        const cedulaMatch = (s.cedula || '').toLowerCase().includes(query);
+        return nameMatch || cedulaMatch;
+      });
 
       if (filteredList.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="7" class="p-6 text-center text-slate-400">No hay estudiantes registrados en ${escapeHtml(selectedStudentYear)}.</td></tr>`;
+        const emptyMsg = query
+          ? `No se encontraron estudiantes que coincidan con “${escapeHtml(query)}” en ${escapeHtml(selectedStudentYear)}.`
+          : `No hay estudiantes registrados en ${escapeHtml(selectedStudentYear)}.`;
+        tbody.innerHTML = `<tr><td colspan="7" class="p-6 text-center text-slate-400">${emptyMsg}</td></tr>`;
         return;
       }
       filteredList.forEach((s, idx) => {
@@ -1812,7 +1933,7 @@
       document.getElementById('modal-student').classList.remove('hidden');
       document.getElementById('modal-student').classList.add('flex');
     }
-    function closeStudentModal() {document.getElementById('modal-student').classList.add('hidden'); document.getElementById('modal-student').classList.remove('flex');}
+    function closeStudentModal() { document.getElementById('modal-student').classList.add('hidden'); document.getElementById('modal-student').classList.remove('flex'); }
 
     function editStudent(id) {
       const st = currentStudents.find(x => x.id === id);
@@ -1844,9 +1965,9 @@
       if (isDemoMode) {
         if (id) {
           const idx = demoData.students.findIndex(s => s.id === id);
-          if (idx !== -1) demoData.students[idx] = {id, ...data};
+          if (idx !== -1) demoData.students[idx] = { id, ...data };
         } else {
-          demoData.students.push({id: Date.now().toString(), ...data});
+          demoData.students.push({ id: Date.now().toString(), ...data });
         }
         persistDemoData();
         closeStudentModal();
@@ -1893,7 +2014,7 @@
         const d = new Date(monday.getFullYear(), monday.getMonth(), monday.getDate() + i);
         const dateStr = getLocalDateStr(d);
         const formattedDate = `${labels[i]} ${String(d.getDate()).padStart(2, '0')}/${String(d.getMonth() + 1).padStart(2, '0')}`;
-        days.push({label: labels[i], dateStr, formattedDate});
+        days.push({ label: labels[i], dateStr, formattedDate });
       }
       return days;
     }
@@ -1909,7 +2030,7 @@
       const weekDays = getWeekDays(selectedDateStr);
 
       let headerHtml = `<tr><th class="p-5">Nombre / Género</th><th class="p-5">Turno</th><th class="p-5">Certificado</th>`;
-      weekDays.forEach(day => {headerHtml += `<th class="p-3 text-center">${day.formattedDate}</th>`;});
+      weekDays.forEach(day => { headerHtml += `<th class="p-3 text-center">${day.formattedDate}</th>`; });
       headerHtml += `<th class="p-5 text-right actions-column">Acciones</th></tr>`;
       thead.innerHTML = headerHtml;
 
@@ -1955,7 +2076,7 @@
       document.getElementById('modal-kitchen').classList.remove('hidden');
       document.getElementById('modal-kitchen').classList.add('flex');
     }
-    function closeKitchenModal() {document.getElementById('modal-kitchen').classList.add('hidden'); document.getElementById('modal-kitchen').classList.remove('flex');}
+    function closeKitchenModal() { document.getElementById('modal-kitchen').classList.add('hidden'); document.getElementById('modal-kitchen').classList.remove('flex'); }
 
     function editKitchen(id) {
       const k = currentKitchen.find(x => x.id === id);
@@ -1976,9 +2097,9 @@
       if (isDemoMode) {
         if (id) {
           const idx = demoData.kitchen.findIndex(k => k.id === id);
-          if (idx !== -1) demoData.kitchen[idx] = {...demoData.kitchen[idx], ...data};
+          if (idx !== -1) demoData.kitchen[idx] = { ...demoData.kitchen[idx], ...data };
         } else {
-          demoData.kitchen.push({id: Date.now().toString(), ...data, asistencia: {}});
+          demoData.kitchen.push({ id: Date.now().toString(), ...data, asistencia: {} });
         }
         persistDemoData();
         closeKitchenModal();
@@ -1986,7 +2107,7 @@
         showToast('Personal de cocina guardado', 'success');
       } else if (db && currentUser) {
         const col = db.collection('users').doc(currentUser.uid).collection('kitchen');
-        const req = id ? col.doc(id).update(data) : col.add({...data, asistencia: {}});
+        const req = id ? col.doc(id).update(data) : col.add({ ...data, asistencia: {} });
         runFirestoreWrite(req, 'Error al guardar personal');
         closeKitchenModal();
         showToast(navigator.onLine ? 'Personal guardado y sincronizado' : 'Guardado localmente (pendiente de red)', 'success');
@@ -2068,7 +2189,7 @@
       document.getElementById('modal-inventory').classList.remove('hidden');
       document.getElementById('modal-inventory').classList.add('flex');
     }
-    function closeInventoryModal() {document.getElementById('modal-inventory').classList.add('hidden'); document.getElementById('modal-inventory').classList.remove('flex');}
+    function closeInventoryModal() { document.getElementById('modal-inventory').classList.add('hidden'); document.getElementById('modal-inventory').classList.remove('flex'); }
 
     function editInventory(id) {
       const item = currentInventory.find(x => x.id === id);
@@ -2094,9 +2215,9 @@
       if (isDemoMode) {
         if (id) {
           const idx = demoData.inventory.findIndex(i => i.id === id);
-          if (idx !== -1) demoData.inventory[idx] = {id, ...data};
+          if (idx !== -1) demoData.inventory[idx] = { id, ...data };
         } else {
-          demoData.inventory.push({id: Date.now().toString(), ...data});
+          demoData.inventory.push({ id: Date.now().toString(), ...data });
         }
         persistDemoData();
         closeInventoryModal();
@@ -2318,7 +2439,7 @@
           if (insumo) {
             const nuevaCantidad = Math.max(0, round2(Number(insumo.cantidad) + delta));
             const invRef = db.collection('users').doc(currentUser.uid).collection('inventory').doc(insumoId);
-            batch.update(invRef, {cantidad: nuevaCantidad});
+            batch.update(invRef, { cantidad: nuevaCantidad });
           }
         });
 
@@ -2367,7 +2488,7 @@
             ? Math.max(0, round2(Number(insumo.cantidad) - movCant))
             : round2(Number(insumo.cantidad) + movCant);
           const invRef = db.collection('users').doc(currentUser.uid).collection('inventory').doc(insumo.id);
-          batch.update(invRef, {cantidad: revertedCant});
+          batch.update(invRef, { cantidad: revertedCant });
         }
         const movRef = db.collection('users').doc(currentUser.uid).collection('inventoryMovements').doc(id);
         batch.delete(movRef);
@@ -2477,10 +2598,10 @@
 
     function procesarMenuCompleto() {
       const plato = document.getElementById('menu-plato-name').value.trim();
-      if (!plato) {showToast('Ingresa el nombre del plato.', 'warning'); return;}
+      if (!plato) { showToast('Ingresa el nombre del plato.', 'warning'); return; }
 
       const rows = document.querySelectorAll('#ingredients-rows-container > div');
-      if (rows.length === 0) {showToast('Agrega al menos un ingrediente.', 'warning'); return;}
+      if (rows.length === 0) { showToast('Agrega al menos un ingrediente.', 'warning'); return; }
 
       let ingredientesDespacho = [];
       let totalDescuentoPorInsumo = new Map();
@@ -2531,14 +2652,14 @@
       }
 
       const fechaHoy = document.getElementById('menu-date')?.value || getLocalDateStr();
-      const logData = {plato, ingredientes: ingredientesDespacho, fecha: fechaHoy};
+      const logData = { plato, ingredientes: ingredientesDespacho, fecha: fechaHoy };
 
       if (isDemoMode) {
         actualizacionesInventario.forEach(act => {
           const invItem = demoData.inventory.find(i => i.id === act.id);
           if (invItem) invItem.cantidad = act.nuevaCantidad;
         });
-        demoData.menuLogs.push({id: Date.now().toString(), ...logData});
+        demoData.menuLogs.push({ id: Date.now().toString(), ...logData });
         persistDemoData();
         document.getElementById('menu-plato-name').value = '';
         document.getElementById('ingredients-rows-container').innerHTML = '';
@@ -2549,7 +2670,7 @@
         const batch = db.batch();
         actualizacionesInventario.forEach(act => {
           const ref = db.collection('users').doc(currentUser.uid).collection('inventory').doc(act.id);
-          batch.update(ref, {cantidad: act.nuevaCantidad});
+          batch.update(ref, { cantidad: act.nuevaCantidad });
         });
         const menuRef = db.collection('users').doc(currentUser.uid).collection('menuLogs').doc();
         batch.set(menuRef, logData);
@@ -2630,7 +2751,7 @@
           const invItem = currentInventory.find(i => i.id === insumoId);
           if (invItem) {
             const ref = db.collection('users').doc(currentUser.uid).collection('inventory').doc(insumoId);
-            batch.update(ref, {cantidad: round2(Number(invItem.cantidad) + cantDevolver)});
+            batch.update(ref, { cantidad: round2(Number(invItem.cantidad) + cantDevolver) });
           }
         });
         const menuRef = db.collection('users').doc(currentUser.uid).collection('menuLogs').doc(id);
@@ -2727,13 +2848,98 @@
       }
     }
 
+    function formatInstitutionMeta(inst) {
+      const parts = [];
+      if (inst.ubicacion && inst.ubicacion.trim()) parts.push(inst.ubicacion.trim());
+      if (inst.codigo && inst.codigo.trim()) parts.push(`Código DEA: ${inst.codigo.trim()}`);
+      return parts.join(' | ');
+    }
+
+    function renderInstitutionHeader() {
+      const nombre = (currentInstitution && currentInstitution.nombre && currentInstitution.nombre.trim())
+        ? currentInstitution.nombre.trim()
+        : DEFAULT_INSTITUTION.nombre;
+      const meta = formatInstitutionMeta(currentInstitution || DEFAULT_INSTITUTION);
+
+      const hdrEl = document.getElementById('header-institution-name');
+      if (hdrEl) hdrEl.innerText = nombre;
+
+      const pName = document.getElementById('print-institution-name');
+      if (pName) pName.innerText = nombre;
+
+      const pMeta = document.getElementById('print-institution-meta');
+      if (pMeta) {
+        pMeta.innerText = meta;
+        pMeta.style.display = meta ? 'block' : 'none';
+      }
+    }
+
+    function updateInstitutionPreview() {
+      const nombre = document.getElementById('inst-nombre')?.value.trim() || 'Nombre del Plantel';
+      const ubicacion = document.getElementById('inst-ubicacion')?.value.trim() || '';
+      const codigo = document.getElementById('inst-codigo')?.value.trim() || '';
+      const meta = formatInstitutionMeta({ ubicacion, codigo });
+
+      const prevN = document.getElementById('inst-preview-nombre');
+      const prevM = document.getElementById('inst-preview-meta');
+      if (prevN) prevN.innerText = nombre;
+      if (prevM) prevM.innerText = meta || 'Sin ubicación o código adicional';
+    }
+
+    function openInstitutionModal() {
+      document.getElementById('inst-nombre').value = currentInstitution.nombre || '';
+      document.getElementById('inst-ubicacion').value = currentInstitution.ubicacion || '';
+      document.getElementById('inst-codigo').value = currentInstitution.codigo || '';
+      updateInstitutionPreview();
+      document.getElementById('modal-institution').classList.remove('hidden');
+      document.getElementById('modal-institution').classList.add('flex');
+    }
+
+    function closeInstitutionModal() {
+      document.getElementById('modal-institution').classList.add('hidden');
+      document.getElementById('modal-institution').classList.remove('flex');
+    }
+
+    function saveInstitution(e) {
+      e.preventDefault();
+      const nombre = document.getElementById('inst-nombre').value.trim();
+      const ubicacion = document.getElementById('inst-ubicacion').value.trim();
+      const codigo = document.getElementById('inst-codigo').value.trim();
+
+      if (!nombre) {
+        showToast('Ingresa el nombre de la institución.', 'warning');
+        return;
+      }
+
+      const instData = { nombre, ubicacion, codigo };
+      currentInstitution = instData;
+      localStorage.setItem('nutri_institution_cfg', JSON.stringify(instData));
+      renderInstitutionHeader();
+
+      if (isDemoMode) {
+        demoData.institution = instData;
+        persistDemoData();
+        closeInstitutionModal();
+        showToast('Nombre de institución guardado para las impresiones', 'success');
+      } else if (db && currentUser) {
+        const req = db.collection('users').doc(currentUser.uid).set(
+          { institution: instData },
+          { merge: true }
+        );
+        runFirestoreWrite(req, 'Error al guardar datos de la institución');
+        closeInstitutionModal();
+        showToast(navigator.onLine ? 'Institución guardada y sincronizada' : 'Guardado localmente (pendiente de red)', 'success');
+      }
+    }
+
     function printReport(moduleName) {
+      renderInstitutionHeader();
       const printTitle = document.getElementById('print-title');
       const printDate = document.getElementById('print-date');
       const printUser = document.getElementById('print-user');
 
       const now = new Date();
-      printDate.innerText = now.toLocaleDateString('es-ES') + ' ' + now.toLocaleTimeString('es-ES', {hour: '2-digit', minute: '2-digit'});
+      printDate.innerText = now.toLocaleDateString('es-ES') + ' ' + now.toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' });
       printUser.innerText = currentUser ? currentUser.email : 'Usuario Autorizado';
 
       if (moduleName === 'Estudiantes') {

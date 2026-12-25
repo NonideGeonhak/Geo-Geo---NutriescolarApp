@@ -24,8 +24,8 @@
       theme: {
         extend: {
           colors: {
-            brand: { 50: '#f0fdf4', 100: '#dcfce7', 500: '#22c55e', 600: '#16a34a', 700: '#15803d' },
-            primary: { 50: '#eef2ff', 100: '#e0e7ff', 500: '#6366f1', 600: '#4f46e5', 700: '#4338ca' }
+            brand: {50: '#f0fdf4', 100: '#dcfce7', 500: '#22c55e', 600: '#16a34a', 700: '#15803d'},
+            primary: {50: '#eef2ff', 100: '#e0e7ff', 500: '#6366f1', 600: '#4f46e5', 700: '#4338ca'}
           }
         }
       }
@@ -420,76 +420,174 @@
 
       <!-- 1. DASHBOARD -->
       <section id="tab-content-dashboard" class="space-y-6 animate-fade-slide">
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-          <div
-            class="bg-gradient-to-br from-blue-500 to-indigo-600 text-white p-5 rounded-3xl shadow-xl shadow-blue-500/20 hover:-translate-y-1 transition-all duration-300 flex items-center gap-4 relative overflow-hidden">
-            <div class="absolute -right-4 -bottom-4 text-blue-400/20 text-7xl font-black pointer-events-none"><i
-                class="fa-solid fa-users"></i></div>
+        <!-- 5 Tarjetas de Indicadores Principales (una por cada apartado operativo) -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+          <div onclick="switchTab('estudiantes')"
+            class="cursor-pointer bg-gradient-to-br from-blue-500 to-indigo-600 text-white p-5 rounded-3xl shadow-xl shadow-blue-500/20 hover:-translate-y-1 transition-all duration-300 flex items-center gap-3.5 relative overflow-hidden">
+            <div class="absolute -right-3 -bottom-3 text-blue-400/20 text-6xl font-black pointer-events-none"><i
+                class="fa-solid fa-graduation-cap"></i></div>
             <div
-              class="w-14 h-14 rounded-2xl bg-white/20 backdrop-blur-md flex items-center justify-center text-2xl font-bold transition-transform duration-300 hover:scale-110">
+              class="w-12 h-12 rounded-2xl bg-white/20 backdrop-blur-md flex items-center justify-center text-xl font-bold shrink-0">
               <i class="fa-solid fa-users text-white"></i>
             </div>
-            <div>
-              <p class="text-xs font-bold uppercase tracking-wider text-blue-100">Total Estudiantes</p>
-              <h3 id="stat-estudiantes" class="text-3xl font-black mt-0.5">0</h3>
+            <div class="min-w-0">
+              <p class="text-[11px] font-bold uppercase tracking-wider text-blue-100 truncate">Estudiantes</p>
+              <h3 id="stat-estudiantes" class="text-2xl font-black mt-0.5">0</h3>
             </div>
           </div>
-          <div
-            class="bg-gradient-to-br from-amber-500 to-orange-600 text-white p-5 rounded-3xl shadow-xl shadow-amber-500/20 hover:-translate-y-1 transition-all duration-300 flex items-center gap-4 relative overflow-hidden">
-            <div class="absolute -right-4 -bottom-4 text-amber-400/20 text-7xl font-black pointer-events-none"><i
-                class="fa-solid fa-utensils"></i></div>
+
+          <div onclick="switchTab('cocina')"
+            class="cursor-pointer bg-gradient-to-br from-amber-500 to-orange-600 text-white p-5 rounded-3xl shadow-xl shadow-amber-500/20 hover:-translate-y-1 transition-all duration-300 flex items-center gap-3.5 relative overflow-hidden">
+            <div class="absolute -right-3 -bottom-3 text-amber-400/20 text-6xl font-black pointer-events-none"><i
+                class="fa-solid fa-kitchen-set"></i></div>
             <div
-              class="w-14 h-14 rounded-2xl bg-white/20 backdrop-blur-md flex items-center justify-center text-2xl font-bold transition-transform duration-300 hover:scale-110">
-              <i class="fa-solid fa-utensils text-white"></i>
+              class="w-12 h-12 rounded-2xl bg-white/20 backdrop-blur-md flex items-center justify-center text-xl font-bold shrink-0">
+              <i class="fa-solid fa-kitchen-set text-white"></i>
             </div>
-            <div>
-              <p class="text-xs font-bold uppercase tracking-wider text-amber-100">Personal de Cocina</p>
-              <h3 id="stat-cocina" class="text-3xl font-black mt-0.5">0</h3>
+            <div class="min-w-0">
+              <p class="text-[11px] font-bold uppercase tracking-wider text-amber-100 truncate">Personal / Cocina</p>
+              <h3 id="stat-cocina" class="text-2xl font-black mt-0.5">0</h3>
             </div>
           </div>
-          <div
-            class="bg-gradient-to-br from-emerald-500 to-teal-600 text-white p-5 rounded-3xl shadow-xl shadow-emerald-500/20 hover:-translate-y-1 transition-all duration-300 flex items-center gap-4 relative overflow-hidden">
-            <div class="absolute -right-4 -bottom-4 text-emerald-400/20 text-7xl font-black pointer-events-none"><i
-                class="fa-solid fa-box"></i></div>
+
+          <div onclick="switchTab('inventario')"
+            class="cursor-pointer bg-gradient-to-br from-emerald-500 to-teal-600 text-white p-5 rounded-3xl shadow-xl shadow-emerald-500/20 hover:-translate-y-1 transition-all duration-300 flex items-center gap-3.5 relative overflow-hidden">
+            <div class="absolute -right-3 -bottom-3 text-emerald-400/20 text-6xl font-black pointer-events-none"><i
+                class="fa-solid fa-boxes-stacked"></i></div>
             <div
-              class="w-14 h-14 rounded-2xl bg-white/20 backdrop-blur-md flex items-center justify-center text-2xl font-bold transition-transform duration-300 hover:scale-110">
+              class="w-12 h-12 rounded-2xl bg-white/20 backdrop-blur-md flex items-center justify-center text-xl font-bold shrink-0">
               <i class="fa-solid fa-box text-white"></i>
             </div>
-            <div>
-              <p class="text-xs font-bold uppercase tracking-wider text-emerald-100">Insumos Registrados</p>
-              <h3 id="stat-inventario" class="text-3xl font-black mt-0.5">0</h3>
+            <div class="min-w-0">
+              <p class="text-[11px] font-bold uppercase tracking-wider text-emerald-100 truncate">Insumos</p>
+              <h3 id="stat-inventario" class="text-2xl font-black mt-0.5">0</h3>
+            </div>
+          </div>
+
+          <div onclick="switchTab('menu')"
+            class="cursor-pointer bg-gradient-to-br from-purple-500 to-fuchsia-600 text-white p-5 rounded-3xl shadow-xl shadow-purple-500/20 hover:-translate-y-1 transition-all duration-300 flex items-center gap-3.5 relative overflow-hidden">
+            <div class="absolute -right-3 -bottom-3 text-purple-300/20 text-6xl font-black pointer-events-none"><i
+                class="fa-solid fa-utensils"></i></div>
+            <div
+              class="w-12 h-12 rounded-2xl bg-white/20 backdrop-blur-md flex items-center justify-center text-xl font-bold shrink-0">
+              <i class="fa-solid fa-utensils text-white"></i>
+            </div>
+            <div class="min-w-0">
+              <p class="text-[11px] font-bold uppercase tracking-wider text-purple-100 truncate">Menús</p>
+              <p class="text-sm font-extrabold mt-1 text-white/95 truncate">Planificador</p>
+            </div>
+          </div>
+
+          <div onclick="switchTab('despacho')"
+            class="cursor-pointer bg-gradient-to-br from-indigo-500 to-violet-600 text-white p-5 rounded-3xl shadow-xl shadow-indigo-500/20 hover:-translate-y-1 transition-all duration-300 flex items-center gap-3.5 relative overflow-hidden">
+            <div class="absolute -right-3 -bottom-3 text-indigo-300/20 text-6xl font-black pointer-events-none"><i
+                class="fa-solid fa-truck-ramp-box"></i></div>
+            <div
+              class="w-12 h-12 rounded-2xl bg-white/20 backdrop-blur-md flex items-center justify-center text-xl font-bold shrink-0">
+              <i class="fa-solid fa-truck-ramp-box text-white"></i>
+            </div>
+            <div class="min-w-0">
+              <p class="text-[11px] font-bold uppercase tracking-wider text-indigo-100 truncate">Despachos</p>
+              <p class="text-sm font-extrabold mt-1 text-white/95 truncate">Control semanal</p>
             </div>
           </div>
         </div>
 
-        <div class="bg-white p-8 rounded-3xl border border-slate-200/80 shadow-xl shadow-slate-100">
-          <h3 class="font-extrabold text-slate-800 text-lg mb-5 flex items-center gap-2.5">
-            <span class="w-8 h-8 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-sm"><i
-                class="fa-solid fa-circle-info"></i></span>
-            Resumen Operativo
-          </h3>
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-sm">
-            <div
-              class="p-5 bg-gradient-to-br from-blue-50/60 to-indigo-50/60 rounded-2xl border border-blue-100/80 shadow-sm hover:shadow-md transition-all">
-              <h4 class="font-bold text-blue-700 mb-2 flex items-center gap-2"><i class="fa-solid fa-notes-medical"></i>
-                Estatus Antropométrico</h4>
-              <p class="text-xs text-slate-600 leading-relaxed">Manejo de peso, altura, IMC según la OMS y alertas
-                especiales de alergias o condiciones médicas en la alimentación.</p>
+        <!-- Resumen Operativo Completo (los 5 apartados del sistema) -->
+        <div class="bg-white p-6 sm:p-8 rounded-3xl border border-slate-200/80 shadow-xl shadow-slate-100">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6">
+            <h3 class="font-extrabold text-slate-800 text-lg flex items-center gap-2.5">
+              <span
+                class="w-8 h-8 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center text-sm"><i
+                  class="fa-solid fa-circle-info"></i></span>
+              Resumen Operativo
+            </h3>
+            <span class="text-xs font-medium text-slate-400">Haz clic en cualquier tarjeta para ir directamente al
+              módulo</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 text-sm">
+            <!-- 1. Resumen Estudiantes -->
+            <div onclick="switchTab('estudiantes')"
+              class="cursor-pointer p-5 bg-gradient-to-br from-blue-50/70 to-indigo-50/70 rounded-2xl border border-blue-100/90 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all flex flex-col justify-between gap-3">
+              <div>
+                <div class="flex items-center justify-between mb-2">
+                  <h4 class="font-bold text-blue-700 flex items-center gap-2"><i class="fa-solid fa-graduation-cap"></i>
+                    Estudiantes</h4>
+                  <i class="fa-solid fa-arrow-right text-xs text-blue-400"></i>
+                </div>
+                <p class="text-xs text-slate-600 leading-relaxed">Control antropométrico (peso, talla e IMC), alergias
+                  alimentarias y condiciones médicas por año escolar.</p>
+              </div>
+              <div id="summary-estudiantes"
+                class="flex flex-wrap gap-1.5 pt-2 border-t border-blue-100 text-[11px] font-bold"></div>
             </div>
-            <div
-              class="p-5 bg-gradient-to-br from-amber-50/60 to-orange-50/60 rounded-2xl border border-amber-100/80 shadow-sm hover:shadow-md transition-all">
-              <h4 class="font-bold text-amber-700 mb-2 flex items-center gap-2"><i class="fa-solid fa-id-card"></i>
-                Asistencia de Procesadores</h4>
-              <p class="text-xs text-slate-600 leading-relaxed">Control de asistencia semanal (Lunes a Viernes) del
-                personal de cocina e impresión de planillas.</p>
+
+            <!-- 2. Resumen Personal / Cocina -->
+            <div onclick="switchTab('cocina')"
+              class="cursor-pointer p-5 bg-gradient-to-br from-amber-50/70 to-orange-50/70 rounded-2xl border border-amber-100/90 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all flex flex-col justify-between gap-3">
+              <div>
+                <div class="flex items-center justify-between mb-2">
+                  <h4 class="font-bold text-amber-700 flex items-center gap-2"><i class="fa-solid fa-kitchen-set"></i>
+                    Personal / Cocina</h4>
+                  <i class="fa-solid fa-arrow-right text-xs text-amber-400"></i>
+                </div>
+                <p class="text-xs text-slate-600 leading-relaxed">Control de asistencia semanal (Lunes a Viernes),
+                  turnos laborales y vigencia de certificados de salud.</p>
+              </div>
+              <div id="summary-cocina"
+                class="flex flex-wrap gap-1.5 pt-2 border-t border-amber-100 text-[11px] font-bold"></div>
             </div>
-            <div
-              class="p-5 bg-gradient-to-br from-indigo-50/60 to-purple-50/60 rounded-2xl border border-indigo-100/80 shadow-sm hover:shadow-md transition-all">
-              <h4 class="font-bold text-indigo-700 mb-2 flex items-center gap-2"><i
-                  class="fa-solid fa-truck-ramp-box"></i>
-                Despacho Semanal y Menús</h4>
-              <p class="text-xs text-slate-600 leading-relaxed">Control independiente para menús diarios y despacho
-                semanal de Rubros Procesados (+), Canjes (-) y Apoyo (-).</p>
+
+            <!-- 3. Resumen Inventario / Despensa -->
+            <div onclick="switchTab('inventario')"
+              class="cursor-pointer p-5 bg-gradient-to-br from-emerald-50/70 to-teal-50/70 rounded-2xl border border-emerald-100/90 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all flex flex-col justify-between gap-3">
+              <div>
+                <div class="flex items-center justify-between mb-2">
+                  <h4 class="font-bold text-emerald-700 flex items-center gap-2"><i
+                      class="fa-solid fa-boxes-stacked"></i>
+                    Inventario / Despensa</h4>
+                  <i class="fa-solid fa-arrow-right text-xs text-emerald-400"></i>
+                </div>
+                <p class="text-xs text-slate-600 leading-relaxed">Existencias actualizadas de rubros clasificados en
+                  Víveres, Proteínas y Fruver con alertas de agotamiento.</p>
+              </div>
+              <div id="summary-inventario"
+                class="flex flex-wrap gap-1.5 pt-2 border-t border-emerald-100 text-[11px] font-bold"></div>
+            </div>
+
+            <!-- 4. Resumen Planificador de Menús -->
+            <div onclick="switchTab('menu')"
+              class="cursor-pointer p-5 bg-gradient-to-br from-purple-50/70 to-fuchsia-50/70 rounded-2xl border border-purple-100/90 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all flex flex-col justify-between gap-3">
+              <div>
+                <div class="flex items-center justify-between mb-2">
+                  <h4 class="font-bold text-purple-700 flex items-center gap-2"><i class="fa-solid fa-utensils"></i>
+                    Planificador de Menús</h4>
+                  <i class="fa-solid fa-arrow-right text-xs text-purple-400"></i>
+                </div>
+                <p class="text-xs text-slate-600 leading-relaxed">Registro cronológico de platos diarios con selección
+                  de múltiples ingredientes y descuento automático en despensa.</p>
+              </div>
+              <div id="summary-menu"
+                class="flex flex-wrap gap-1.5 pt-2 border-t border-purple-100 text-[11px] font-bold"></div>
+            </div>
+
+            <!-- 5. Resumen Despacho Semanal -->
+            <div onclick="switchTab('despacho')"
+              class="cursor-pointer p-5 bg-gradient-to-br from-indigo-50/70 to-violet-50/70 rounded-2xl border border-indigo-100/90 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all flex flex-col justify-between gap-3 md:col-span-2 lg:col-span-2">
+              <div>
+                <div class="flex items-center justify-between mb-2">
+                  <h4 class="font-bold text-indigo-700 flex items-center gap-2"><i
+                      class="fa-solid fa-truck-ramp-box"></i>
+                    Despacho Semanal (Lunes a Viernes)</h4>
+                  <i class="fa-solid fa-arrow-right text-xs text-indigo-400"></i>
+                </div>
+                <p class="text-xs text-slate-600 leading-relaxed">Matrices semanales independientes para el control
+                  auditable de ingresos por Rubros Procesados (+), egresos por Canjes (-) y entregas de Apoyo al
+                  personal (-).</p>
+              </div>
+              <div id="summary-despacho"
+                class="flex flex-wrap gap-1.5 pt-2 border-t border-indigo-100 text-[11px] font-bold"></div>
             </div>
           </div>
         </div>
@@ -1160,15 +1258,15 @@
 
     let demoData = {
       students: [
-        { id: '1', year: '1er Año', name: 'Carlos Mendoza', cedula: 'V-28102938', genero: 'Masculino', edad: 12, peso: 42.5, talla: 1.50, alergias: 'Lácteos', condicion: 'Ninguna' },
-        { id: '2', year: '1er Año', name: 'Mariana Silva', cedula: 'V-28492019', genero: 'Femenino', edad: 12, peso: 40.0, talla: 1.48, alergias: 'Ninguna', condicion: 'Asma' }
+        {id: '1', year: '1er Año', name: 'Carlos Mendoza', cedula: 'V-28102938', genero: 'Masculino', edad: 12, peso: 42.5, talla: 1.50, alergias: 'Lácteos', condicion: 'Ninguna'},
+        {id: '2', year: '1er Año', name: 'Mariana Silva', cedula: 'V-28492019', genero: 'Femenino', edad: 12, peso: 40.0, talla: 1.48, alergias: 'Ninguna', condicion: 'Asma'}
       ],
       kitchen: [
-        { id: '1', name: 'Carmen Rosa Torres', cedula: 'V-12493820', genero: 'Femenino', turno: 'Mañana', certificado: 'Vigente', asistencia: {} }
+        {id: '1', name: 'Carmen Rosa Torres', cedula: 'V-12493820', genero: 'Femenino', turno: 'Mañana', certificado: 'Vigente', asistencia: {}}
       ],
       inventory: [
-        { id: '1', nombre: 'Arroz Blanco', categoria: 'Víveres', cantidad: 120, unidad: 'kg' },
-        { id: '2', nombre: 'Carne de Res', categoria: 'Proteínas', cantidad: 8, unidad: 'kg' }
+        {id: '1', nombre: 'Arroz Blanco', categoria: 'Víveres', cantidad: 120, unidad: 'kg'},
+        {id: '2', nombre: 'Carne de Res', categoria: 'Proteínas', cantidad: 8, unidad: 'kg'}
       ],
       menuLogs: [],
       inventoryMovements: []
@@ -1271,7 +1369,7 @@
         showToast('Ingresa la API Key y Project ID.', 'warning');
         return;
       }
-      firebaseConfig = { apiKey, authDomain: `${projectId}.firebaseapp.com`, projectId, storageBucket: `${projectId}.appspot.com`, messagingSenderId: "0000000000", appId: "1:000:web:000" };
+      firebaseConfig = {apiKey, authDomain: `${projectId}.firebaseapp.com`, projectId, storageBucket: `${projectId}.appspot.com`, messagingSenderId: "0000000000", appId: "1:000:web:000"};
       localStorage.setItem('nutri_fb_cfg', JSON.stringify(firebaseConfig));
       initFirebaseAuto();
       showToast('¡Credenciales de Firebase vinculadas!', 'success');
@@ -1285,7 +1383,7 @@
         db = firebase.firestore();
 
         // PERSISTENCIA OFFLINE TOLERANTE A FALLOS
-        db.enablePersistence({ synchronizeTabs: true }).catch((err) => {
+        db.enablePersistence({synchronizeTabs: true}).catch((err) => {
           console.warn('Modo offline con restricciones en este dispositivo:', err.code);
         });
 
@@ -1296,12 +1394,12 @@
             enterApp(user.email);
           }
         });
-      } catch (e) { console.error("Error Firebase:", e); }
+      } catch (e) {console.error("Error Firebase:", e);}
     }
 
     function enableDemoMode() {
       isDemoMode = true;
-      currentUser = { email: 'demo@nutriescolar.local', uid: 'demo_user' };
+      currentUser = {email: 'demo@nutriescolar.local', uid: 'demo_user'};
       enterApp('Modo Demo Local');
       showToast('Modo Demo Local activado', 'info');
     }
@@ -1328,8 +1426,8 @@
 
     function logout() {
       if (!isDemoMode && firebase.auth().currentUser) {
-        firebase.auth().signOut().then(() => { location.reload(); });
-      } else { location.reload(); }
+        firebase.auth().signOut().then(() => {location.reload();});
+      } else {location.reload();}
     }
 
     function switchAuthTab(tab) {
@@ -1348,7 +1446,7 @@
 
     function handleLogin(e) {
       e.preventDefault();
-      if (!db) { showToast('Configura Firebase o usa el Modo Demo.', 'warning'); return; }
+      if (!db) {showToast('Configura Firebase o usa el Modo Demo.', 'warning'); return;}
       const email = document.getElementById('login-email').value;
       const pass = document.getElementById('login-password').value;
 
@@ -1361,7 +1459,7 @@
 
     function handleRegister(e) {
       e.preventDefault();
-      if (!db) { showToast('Configura Firebase o usa el Modo Demo.', 'warning'); return; }
+      if (!db) {showToast('Configura Firebase o usa el Modo Demo.', 'warning'); return;}
       const email = document.getElementById('reg-email').value;
       const pass = document.getElementById('reg-password').value;
       firebase.auth().createUserWithEmailAndPassword(email, pass)
@@ -1435,7 +1533,7 @@
     function switchStudentYear(yearName) {
       selectedStudentYear = yearName;
       const years = ['1er Año', '2do Año', '3er Año', '4to Año', '5to Año'];
-      const idMap = { '1er Año': '1er-ano', '2do Año': '2do-ano', '3er Año': '3er-ano', '4to Año': '4to-ano', '5to Año': '5to-ano' };
+      const idMap = {'1er Año': '1er-ano', '2do Año': '2do-ano', '3er Año': '3er-ano', '4to Año': '4to-ano', '5to Año': '5to-ano'};
 
       years.forEach(y => {
         const idSlug = idMap[y];
@@ -1462,20 +1560,20 @@
       } else if (db && currentUser) {
         try {
           const sSnap = await db.collection('users').doc(currentUser.uid).collection('students').get();
-          currentStudents = sSnap.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+          currentStudents = sSnap.docs.map(doc => ({id: doc.id, ...doc.data()}));
 
           const kSnap = await db.collection('users').doc(currentUser.uid).collection('kitchen').get();
-          currentKitchen = kSnap.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+          currentKitchen = kSnap.docs.map(doc => ({id: doc.id, ...doc.data()}));
 
           const iSnap = await db.collection('users').doc(currentUser.uid).collection('inventory').get();
-          currentInventory = iSnap.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+          currentInventory = iSnap.docs.map(doc => ({id: doc.id, ...doc.data()}));
 
           const mSnap = await db.collection('users').doc(currentUser.uid).collection('menuLogs').get();
-          currentMenuLogs = mSnap.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+          currentMenuLogs = mSnap.docs.map(doc => ({id: doc.id, ...doc.data()}));
 
           const movSnap = await db.collection('users').doc(currentUser.uid).collection('inventoryMovements').get();
-          currentMovements = movSnap.docs.map(doc => ({ id: doc.id, ...doc.data() }));
-        } catch (e) { console.error(e); }
+          currentMovements = movSnap.docs.map(doc => ({id: doc.id, ...doc.data()}));
+        } catch (e) {console.error(e);}
       }
 
       renderStudents(currentStudents);
@@ -1489,17 +1587,17 @@
 
       renderMenuLogs(currentMenuLogs);
       renderDispatchViews();
-      updateDashboardStatsDynamic(currentStudents, currentKitchen, currentInventory);
+      updateDashboardStatsDynamic(currentStudents, currentKitchen, currentInventory, currentMenuLogs, currentMovements);
     }
 
     function calculateIMC(peso, talla) {
-      if (!talla || talla <= 0) return { imc: '0.0', label: 'N/D', color: 'bg-slate-100 text-slate-700' };
+      if (!talla || talla <= 0) return {imc: '0.0', label: 'N/D', color: 'bg-slate-100 text-slate-700'};
       const imc = peso / (talla * talla);
       let label = 'Normal', color = 'bg-emerald-100 text-emerald-800 border border-emerald-200';
-      if (imc < 18.5) { label = 'Bajo Peso'; color = 'bg-blue-100 text-blue-800 border border-blue-200'; }
-      else if (imc >= 25 && imc < 30) { label = 'Sobrepeso'; color = 'bg-amber-100 text-amber-800 border border-amber-200'; }
-      else if (imc >= 30) { label = 'Obesidad'; color = 'bg-rose-100 text-rose-800 border border-rose-200'; }
-      return { imc: imc.toFixed(1), label, color };
+      if (imc < 18.5) {label = 'Bajo Peso'; color = 'bg-blue-100 text-blue-800 border border-blue-200';}
+      else if (imc >= 25 && imc < 30) {label = 'Sobrepeso'; color = 'bg-amber-100 text-amber-800 border border-amber-200';}
+      else if (imc >= 30) {label = 'Obesidad'; color = 'bg-rose-100 text-rose-800 border border-rose-200';}
+      return {imc: imc.toFixed(1), label, color};
     }
 
     function updateLiveIMCPreview() {
@@ -1572,7 +1670,7 @@
       document.getElementById('modal-student').classList.remove('hidden');
       document.getElementById('modal-student').classList.add('flex');
     }
-    function closeStudentModal() { document.getElementById('modal-student').classList.add('hidden'); document.getElementById('modal-student').classList.remove('flex'); }
+    function closeStudentModal() {document.getElementById('modal-student').classList.add('hidden'); document.getElementById('modal-student').classList.remove('flex');}
 
     function editStudent(id) {
       const st = currentStudents.find(x => x.id === id);
@@ -1597,9 +1695,9 @@
       if (isDemoMode) {
         if (id) {
           const idx = demoData.students.findIndex(s => s.id === id);
-          if (idx !== -1) demoData.students[idx] = { id, ...data };
+          if (idx !== -1) demoData.students[idx] = {id, ...data};
         } else {
-          demoData.students.push({ id: Date.now().toString(), ...data });
+          demoData.students.push({id: Date.now().toString(), ...data});
         }
         persistDemoData();
         closeStudentModal();
@@ -1607,8 +1705,8 @@
         showToast('Ficha estudiantil guardada', 'success');
       } else if (db && currentUser) {
         const col = db.collection('users').doc(currentUser.uid).collection('students');
-        if (id) { await col.doc(id).update(data); }
-        else { await col.add(data); }
+        if (id) {await col.doc(id).update(data);}
+        else {await col.add(data);}
         closeStudentModal();
         loadAllData();
         showToast('Estudiante sincronizado en la nube', 'success');
@@ -1647,7 +1745,7 @@
         d.setDate(monday.getDate() + i);
         let dateStr = d.toISOString().split('T')[0];
         let formattedDate = `${labels[i]} ${String(d.getDate()).padStart(2, '0')}/${String(d.getMonth() + 1).padStart(2, '0')}`;
-        days.push({ label: labels[i], dateStr, formattedDate });
+        days.push({label: labels[i], dateStr, formattedDate});
       }
       return days;
     }
@@ -1663,7 +1761,7 @@
       const weekDays = getWeekDays(selectedDateStr);
 
       let headerHtml = `<tr><th class="p-5">Nombre / Género</th><th class="p-5">Turno</th><th class="p-5">Certificado</th>`;
-      weekDays.forEach(day => { headerHtml += `<th class="p-3 text-center">${day.formattedDate}</th>`; });
+      weekDays.forEach(day => {headerHtml += `<th class="p-3 text-center">${day.formattedDate}</th>`;});
       headerHtml += `<th class="p-5 text-right actions-column">Acciones</th></tr>`;
       thead.innerHTML = headerHtml;
 
@@ -1708,7 +1806,7 @@
       document.getElementById('modal-kitchen').classList.remove('hidden');
       document.getElementById('modal-kitchen').classList.add('flex');
     }
-    function closeKitchenModal() { document.getElementById('modal-kitchen').classList.add('hidden'); document.getElementById('modal-kitchen').classList.remove('flex'); }
+    function closeKitchenModal() {document.getElementById('modal-kitchen').classList.add('hidden'); document.getElementById('modal-kitchen').classList.remove('flex');}
 
     function editKitchen(id) {
       const k = currentKitchen.find(x => x.id === id);
@@ -1729,9 +1827,9 @@
       if (isDemoMode) {
         if (id) {
           const idx = demoData.kitchen.findIndex(k => k.id === id);
-          if (idx !== -1) demoData.kitchen[idx] = { ...demoData.kitchen[idx], ...data };
+          if (idx !== -1) demoData.kitchen[idx] = {...demoData.kitchen[idx], ...data};
         } else {
-          demoData.kitchen.push({ id: Date.now().toString(), ...data, asistencia: {} });
+          demoData.kitchen.push({id: Date.now().toString(), ...data, asistencia: {}});
         }
         persistDemoData();
         closeKitchenModal();
@@ -1739,8 +1837,8 @@
         showToast('Personal de cocina guardado', 'success');
       } else if (db && currentUser) {
         const col = db.collection('users').doc(currentUser.uid).collection('kitchen');
-        if (id) { await col.doc(id).update(data); }
-        else { await col.add({ ...data, asistencia: {} }); }
+        if (id) {await col.doc(id).update(data);}
+        else {await col.add({...data, asistencia: {}});}
         closeKitchenModal();
         loadAllData();
         showToast('Personal sincronizado', 'success');
@@ -1763,7 +1861,7 @@
         if (doc.exists) {
           let ast = doc.data().asistencia || {};
           ast[dateStr] = isPresent;
-          await ref.update({ asistencia: ast });
+          await ref.update({asistencia: ast});
           loadAllData();
           showToast('Asistencia actualizada', 'info');
         }
@@ -1824,7 +1922,7 @@
       document.getElementById('modal-inventory').classList.remove('hidden');
       document.getElementById('modal-inventory').classList.add('flex');
     }
-    function closeInventoryModal() { document.getElementById('modal-inventory').classList.add('hidden'); document.getElementById('modal-inventory').classList.remove('flex'); }
+    function closeInventoryModal() {document.getElementById('modal-inventory').classList.add('hidden'); document.getElementById('modal-inventory').classList.remove('flex');}
 
     function editInventory(id) {
       const item = currentInventory.find(x => x.id === id);
@@ -1844,9 +1942,9 @@
       if (isDemoMode) {
         if (id) {
           const idx = demoData.inventory.findIndex(i => i.id === id);
-          if (idx !== -1) demoData.inventory[idx] = { id, ...data };
+          if (idx !== -1) demoData.inventory[idx] = {id, ...data};
         } else {
-          demoData.inventory.push({ id: Date.now().toString(), ...data });
+          demoData.inventory.push({id: Date.now().toString(), ...data});
         }
         persistDemoData();
         closeInventoryModal();
@@ -1854,8 +1952,8 @@
         showToast('Insumo guardado en la despensa', 'success');
       } else if (db && currentUser) {
         const col = db.collection('users').doc(currentUser.uid).collection('inventory');
-        if (id) { await col.doc(id).update(data); }
-        else { await col.add(data); }
+        if (id) {await col.doc(id).update(data);}
+        else {await col.add(data);}
         closeInventoryModal();
         loadAllData();
         showToast('Insumo sincronizado', 'success');
@@ -2056,7 +2154,7 @@
             if (insumo) {
               const nuevaCantidad = Math.max(0, insumo.cantidad + delta);
               const invRef = db.collection('users').doc(currentUser.uid).collection('inventory').doc(insumoId);
-              batch.update(invRef, { cantidad: nuevaCantidad });
+              batch.update(invRef, {cantidad: nuevaCantidad});
             }
           });
 
@@ -2109,7 +2207,7 @@
               ? Math.max(0, insumo.cantidad - Number(mov.cantidad))
               : insumo.cantidad + Number(mov.cantidad);
             const invRef = db.collection('users').doc(currentUser.uid).collection('inventory').doc(insumo.id);
-            batch.update(invRef, { cantidad: revertedCant });
+            batch.update(invRef, {cantidad: revertedCant});
           }
           const movRef = db.collection('users').doc(currentUser.uid).collection('inventoryMovements').doc(id);
           batch.delete(movRef);
@@ -2220,10 +2318,10 @@
 
     async function procesarMenuCompleto() {
       const plato = document.getElementById('menu-plato-name').value.trim();
-      if (!plato) { showToast('Ingresa el nombre del plato.', 'warning'); return; }
+      if (!plato) {showToast('Ingresa el nombre del plato.', 'warning'); return;}
 
       const rows = document.querySelectorAll('#ingredients-rows-container > div');
-      if (rows.length === 0) { showToast('Agrega al menos un ingrediente.', 'warning'); return; }
+      if (rows.length === 0) {showToast('Agrega al menos un ingrediente.', 'warning'); return;}
 
       let ingredientesDespacho = [];
       let actualizacionesInventario = [];
@@ -2245,19 +2343,19 @@
           return;
         }
 
-        ingredientesDespacho.push({ insumoId, nombreInsumo: insumo.nombre, cantidad: cantGasto, unidad: insumo.unidad });
-        actualizacionesInventario.push({ id: insumoId, nuevaCantidad: Math.max(0, insumo.cantidad - cantGasto) });
+        ingredientesDespacho.push({insumoId, nombreInsumo: insumo.nombre, cantidad: cantGasto, unidad: insumo.unidad});
+        actualizacionesInventario.push({id: insumoId, nuevaCantidad: Math.max(0, insumo.cantidad - cantGasto)});
       }
 
       const fechaHoy = document.getElementById('menu-date')?.value || new Date().toISOString().split('T')[0];
-      const logData = { plato, ingredientes: ingredientesDespacho, fecha: fechaHoy };
+      const logData = {plato, ingredientes: ingredientesDespacho, fecha: fechaHoy};
 
       if (isDemoMode) {
         actualizacionesInventario.forEach(act => {
           const invItem = demoData.inventory.find(i => i.id === act.id);
           if (invItem) invItem.cantidad = act.nuevaCantidad;
         });
-        demoData.menuLogs.push({ id: Date.now().toString(), ...logData });
+        demoData.menuLogs.push({id: Date.now().toString(), ...logData});
         persistDemoData();
         document.getElementById('menu-plato-name').value = '';
         document.getElementById('ingredients-rows-container').innerHTML = '';
@@ -2269,7 +2367,7 @@
           const batch = db.batch();
           actualizacionesInventario.forEach(act => {
             const ref = db.collection('users').doc(currentUser.uid).collection('inventory').doc(act.id);
-            batch.update(ref, { cantidad: act.nuevaCantidad });
+            batch.update(ref, {cantidad: act.nuevaCantidad});
           });
           const menuRef = db.collection('users').doc(currentUser.uid).collection('menuLogs').doc();
           batch.set(menuRef, logData);
@@ -2338,10 +2436,91 @@
       }
     }
 
-    function updateDashboardStatsDynamic(students, kitchen, inventory) {
+    function updateDashboardStatsDynamic(students, kitchen, inventory, menuLogs = [], movements = []) {
       animateValue('stat-estudiantes', students.length);
       animateValue('stat-cocina', kitchen.length);
       animateValue('stat-inventario', inventory.length);
+
+      // 1. Resumen Estudiantes
+      const sumEst = document.getElementById('summary-estudiantes');
+      if (sumEst) {
+        const conAlergia = students.filter(s => s.alergias && s.alergias.trim() !== '' && s.alergias.toLowerCase() !== 'ninguna').length;
+        const conCondicion = students.filter(s => s.condicion && s.condicion.trim() !== '' && s.condicion.toLowerCase() !== 'ninguna' && s.condicion.toLowerCase() !== 'normal').length;
+        const imcAlerta = students.filter(s => {
+          const r = calculateIMC(s.peso, s.talla);
+          return r.label !== 'Normal' && r.label !== 'N/D';
+        }).length;
+
+        sumEst.innerHTML = `
+          <span class="px-2.5 py-1 rounded-lg bg-white text-blue-700 border border-blue-200">${students.length} registrados</span>
+          <span class="px-2.5 py-1 rounded-lg ${conAlergia > 0 ? 'bg-rose-100 text-rose-700 border border-rose-200' : 'bg-white text-slate-500 border border-slate-200'}">${conAlergia} con alergias</span>
+          <span class="px-2.5 py-1 rounded-lg ${conCondicion > 0 ? 'bg-indigo-100 text-indigo-700 border border-indigo-200' : 'bg-white text-slate-500 border border-slate-200'}">${conCondicion} cond. médica</span>
+          <span class="px-2.5 py-1 rounded-lg ${imcAlerta > 0 ? 'bg-amber-100 text-amber-800 border border-amber-200' : 'bg-emerald-100 text-emerald-700 border border-emerald-200'}">${imcAlerta} alerta IMC</span>
+        `;
+      }
+
+      // 2. Resumen Personal / Cocina
+      const sumCoc = document.getElementById('summary-cocina');
+      if (sumCoc) {
+        const hoy = new Date().toISOString().split('T')[0];
+        const vencidos = kitchen.filter(k => k.certificado === 'Vencido').length;
+        const vigentes = kitchen.length - vencidos;
+        const presentesHoy = kitchen.filter(k => k.asistencia && k.asistencia[hoy] === true).length;
+
+        sumCoc.innerHTML = `
+          <span class="px-2.5 py-1 rounded-lg bg-white text-amber-700 border border-amber-200">${presentesHoy}/${kitchen.length} presentes hoy</span>
+          <span class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-700 border border-emerald-200">${vigentes} cert. vigentes</span>
+          <span class="px-2.5 py-1 rounded-lg ${vencidos > 0 ? 'bg-rose-100 text-rose-700 border border-rose-200' : 'bg-white text-slate-500 border border-slate-200'}">${vencidos} vencidos</span>
+        `;
+      }
+
+      // 3. Resumen Inventario / Despensa
+      const sumInv = document.getElementById('summary-inventario');
+      if (sumInv) {
+        const viveres = inventory.filter(i => i.categoria === 'Víveres').length;
+        const proteinas = inventory.filter(i => i.categoria === 'Proteínas').length;
+        const fruver = inventory.filter(i => i.categoria === 'Fruver').length;
+        const agotados = inventory.filter(i => Number(i.cantidad) < 1).length;
+
+        sumInv.innerHTML = `
+          <span class="px-2.5 py-1 rounded-lg bg-white text-emerald-700 border border-emerald-200">Víveres: ${viveres}</span>
+          <span class="px-2.5 py-1 rounded-lg bg-white text-emerald-700 border border-emerald-200">Proteínas: ${proteinas}</span>
+          <span class="px-2.5 py-1 rounded-lg bg-white text-emerald-700 border border-emerald-200">Fruver: ${fruver}</span>
+          <span class="px-2.5 py-1 rounded-lg ${agotados > 0 ? 'bg-rose-100 text-rose-700 border border-rose-200' : 'bg-emerald-100 text-emerald-700 border border-emerald-200'}">${agotados} agotados</span>
+        `;
+      }
+
+      // 4. Resumen Planificador de Menús
+      const sumMenu = document.getElementById('summary-menu');
+      if (sumMenu) {
+        const sortedMenus = [...menuLogs].sort((a, b) => (b.fecha || '').localeCompare(a.fecha || ''));
+        const ultimo = sortedMenus[0];
+        const ultimoTxt = ultimo ? `Último: ${ultimo.plato} (${ultimo.fecha || 'N/D'})` : 'Sin menús registrados aún';
+
+        sumMenu.innerHTML = `
+          <span class="px-2.5 py-1 rounded-lg bg-white text-purple-700 border border-purple-200">${menuLogs.length} menús</span>
+          <span class="px-2.5 py-1 rounded-lg bg-purple-100/80 text-purple-800 border border-purple-200 truncate max-w-full">${ultimoTxt}</span>
+        `;
+      }
+
+      // 5. Resumen Despacho Semanal
+      const sumDesp = document.getElementById('summary-despacho');
+      if (sumDesp) {
+        const refDateStr = document.getElementById('dispatch-week-date')?.value || new Date().toISOString().split('T')[0];
+        const weekDateSet = new Set(getWeekDays(refDateStr).map(d => d.dateStr));
+        const weekMovs = movements.filter(m => weekDateSet.has(m.fecha));
+
+        const procCount = weekMovs.filter(m => m.tipo === 'procesado').length;
+        const canjeCount = weekMovs.filter(m => m.tipo === 'canje').length;
+        const apoyoCount = weekMovs.filter(m => m.tipo === 'apoyo').length;
+
+        sumDesp.innerHTML = `
+          <span class="px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-800 border border-emerald-200">Procesados (+): ${procCount} esta semana</span>
+          <span class="px-2.5 py-1 rounded-lg bg-amber-100 text-amber-800 border border-amber-200">Canjes (-): ${canjeCount} esta semana</span>
+          <span class="px-2.5 py-1 rounded-lg bg-rose-100 text-rose-800 border border-rose-200">Apoyo (-): ${apoyoCount} esta semana</span>
+          <span class="px-2.5 py-1 rounded-lg bg-white text-indigo-700 border border-indigo-200">Histórico total: ${movements.length}</span>
+        `;
+      }
     }
 
     function printReport(moduleName) {
@@ -2350,7 +2529,7 @@
       const printUser = document.getElementById('print-user');
 
       const now = new Date();
-      printDate.innerText = now.toLocaleDateString('es-ES') + ' ' + now.toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' });
+      printDate.innerText = now.toLocaleDateString('es-ES') + ' ' + now.toLocaleTimeString('es-ES', {hour: '2-digit', minute: '2-digit'});
       printUser.innerText = currentUser ? currentUser.email : 'Usuario Autorizado';
 
       if (moduleName === 'Estudiantes') {
@@ -2399,4 +2578,5 @@
     });
   </script>
 </body>
+
 </html>
